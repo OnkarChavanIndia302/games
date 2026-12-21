@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#050816" />
+  <title>NEON RUSH — CODEVERSE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;800&family=Orbitron:wght@600;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles/style.css" />
+</head>
+<body>
+  <!-- Live 3D WebGL Game Canvas Container -->
+  <div id="game-container" aria-label="Neon Rush 3D Racing Viewport"></div>
+
+  <!-- Nitro radial speed vignette -->
+  <div id="nitro-vignette" class="nitro-vignette" aria-hidden="true"></div>
+
+  <!-- Subtle atmospheric scanline overlay -->
+  <div class="crt-overlay" aria-hidden="true"></div>
+
+  <!-- ============ START SCREEN ============ -->
+  <section id="screen-menu" class="screen screen-menu is-visible" aria-label="Main Menu">
+    <div class="menu-topbar">
+      <div class="brand-badge">
+        <span class="brand-dot"></span>
+        <span>CODEVERSE</span>
+        <span class="brand-sep">//</span>
+        <span class="brand-sub">ARCADE DIVISION</span>
+      </div>
+
+      <div class="menu-stats-strip">
+        <div class="mini-stat">
+          <span class="mini-label">BEST</span>
+          <span id="menu-best-score" class="mini-value">0</span>
+        </div>
+        <div class="mini-stat">
+          <span class="mini-label">COINS</span>
+          <span id="menu-total-coins" class="mini-value gold">0</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-hero">
+      <p class="hero-kicker">CODEVERSE PRESENTS</p>
+      <h1 class="hero-title" data-text="NEON RUSH">NEON RUSH</h1>
+      <p class="hero-tagline">RACE BEYOND THE LIMITS.</p>
+
+      <div class="menu-actions">
+        <button id="btn-start" type="button" class="btn btn-primary btn-lg">
+          <svg viewBox="0 0 24 24" class="btn-icon" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+          <span>START RACE</span>
+        </button>
+
+        <div class="menu-secondary-row">
+          <button id="btn-garage" type="button" class="btn btn-glass">
+            <svg viewBox="0 0 24 24" class="btn-icon" aria-hidden="true"><path d="M5 11l1.5-4.5h11L19 11v7h-2v-2H7v2H5v-7zm2.2 0h9.6l-.9-2.8H8.1L7.2 11z" fill="currentColor"/></svg>
+            <span>GARAGE</span>
+          </button>
+          <button id="btn-howto" type="button" class="btn btn-glass">
+            <svg viewBox="0 0 24 24" class="btn-icon" aria-hidden="true"><path d="M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z" fill="currentColor"/></svg>
+            <span>HOW TO PLAY</span>
+          </button>
+          <button id="btn-settings" type="button" class="btn btn-glass">
+            <svg viewBox="0 0 24 24" class="btn-icon" aria-hidden="true"><path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.5.5 0 00.12-.64l-1.92-3.32a.5.5 0 00-.6-.22l-2.39.96a7.14 7.14 0 00-1.63-.94l-.36-2.54a.5.5 0 00-.49-.42h-3.84a.5.5 0 00-.49.42l-.36 2.54c-.58.23-1.12.54-1.63.94l-2.39-.96a.5.5 0 00-.6.22L2.71 8.84a.5.5 0 00.12.64l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.5.5 0 00-.12.64l1.92 3.32c.13.22.39.3.6.22l2.39-.96c.5.4 1.05.71 1.63.94l.36 2.54c.04.24.25.42.49.42h3.84c.24 0 .45-.18.49-.42l.36-2.54c.58-.23 1.13-.54 1.63-.94l2.39.96c.22.09.47 0 .6-.22l1.92-3.32a.5.5 0 00-.12-.64l-2.03-1.58zM12 15.5A3.5 3.5 0 1112 8.5a3.5 3.5 0 010 7z" fill="currentColor"/></svg>
+            <span>SETTINGS</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-footer">
+      <div class="control-hints">
+        <span><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd> Steer</span>
+        <span><kbd>W</kbd><kbd>S</kbd> Speed</span>
+        <span><kbd>SPACE</kbd> Nitro</span>
+        <span><kbd>P</kbd> Pause</span>
+      </div>
+      <div class="footer-ver">BUILD 1.0 · WEBGL 3D</div>
+    </div>
+  </section>
+
+  <!-- ============ GARAGE SCREEN ============ -->
+  <section id="screen-garage" class="screen screen-garage" aria-label="Car Garage">
+    <div class="garage-header">
+      <div>
+        <p class="panel-kicker">CODEVERSE SHOWROOM</p>
+        <h2 class="panel-title">GARAGE</h2>
+      </div>
+      <button id="btn-garage-back" type="button" class="btn btn-glass btn-sm">
+        ← BACK
+      </button>
+    </div>
+
+    <div class="garage-layout">
+      <aside class="garage-spec glass-card">
+        <span class="spec-tag">ACTIVE CHASSIS</span>
+        <h3 id="garage-car-name" class="garage-car-name">VAPOR-X</h3>
+        <p id="garage-car-desc" class="garage-car-desc">Razor-sharp interceptor tuned for electric precision.</p>
+
+        <div class="stat-bars">
+          <div class="stat-row">
+            <span>TOP SPEED</span>
+            <div class="bar-track"><div id="stat-speed" class="bar-fill cyan"></div></div>
+          </div>
+          <div class="stat-row">
+            <span>HANDLING</span>
+            <div class="bar-track"><div id="stat-handling" class="bar-fill purple"></div></div>
+          </div>
+          <div class="stat-row">
+            <span>NITRO OUTPUT</span>
+            <div class="bar-track"><div id="stat-nitro" class="bar-fill pink"></div></div>
+          </div>
+        </div>
+
+        <button id="btn-garage-race" type="button" class="btn btn-primary btn-full">
+          LAUNCH RACE →
+        </button>
+      </aside>
+
+      <div class="garage-selector glass-card">
+        <span class="spec-tag">SELECT COLOUR THEME</span>
+        <div id="garage-grid" class="theme-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ IN-GAME HUD ============ -->
+  <section id="screen-hud" class="screen screen-hud" aria-label="Game HUD">
+    <!-- Top Bar -->
+    <div class="hud-top">
+      <div class="hud-panel hud-score-panel">
+        <div class="hud-level-row">
+          <span id="hud-level" class="level-chip">LV 1</span>
+          <span id="hud-level-name" class="level-name">SECTOR 01</span>
+          <span id="hud-combo" class="combo-chip">×2 COMBO</span>
+        </div>
+        <div class="hud-label">SCORE</div>
+        <div id="hud-score" class="hud-value hero">0</div>
+        <div class="hud-subrow">
+          <span>BEST <strong id="hud-highscore">0</strong></span>
+          <span class="dot">•</span>
+          <span id="hud-distance">0 m</span>
+        </div>
+      </div>
+
+      <!-- Center Active Power-ups -->
+      <div class="hud-powerups">
+        <div id="hud-shield-pill" class="power-pill shield">
+          <span class="power-dot"></span>
+          <span>SHIELD</span>
+        </div>
+        <div id="hud-magnet-pill" class="power-pill magnet">
+          <span class="power-dot"></span>
+          <span>MAGNET</span>
+          <div class="power-timer"><div id="hud-magnet-bar"></div></div>
+        </div>
+      </div>
+
+      <!-- Top Right Coins + Quick Actions -->
+      <div class="hud-right-cluster">
+        <div class="hud-panel hud-coins-panel">
+          <span class="coin-icon" aria-hidden="true">◆</span>
+          <div>
+            <div class="hud-label">COINS</div>
+            <div id="hud-coins" class="hud-value gold">0</div>
+          </div>
+        </div>
+
+        <div class="hud-actions">
+          <button id="btn-hud-mute" type="button" class="icon-btn" aria-label="Mute audio" title="Toggle Audio">
+            <svg class="ico-sound-on" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" fill="currentColor"/></svg>
+            <svg class="ico-sound-off" viewBox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.8 8.8 0 0021 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 003.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z" fill="currentColor"/></svg>
+          </button>
+          <button id="btn-hud-pause" type="button" class="icon-btn" aria-label="Pause game" title="Pause (P)">
+            <svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Center Toast & Countdown -->
+    <div id="countdown-overlay" class="countdown-overlay" aria-live="polite">3</div>
+    <div id="game-toast" class="game-toast" aria-live="polite"></div>
+
+    <!-- Bottom Telemetry Cluster -->
+    <div class="hud-bottom">
+      <div id="hud-nitro-box" class="hud-panel hud-nitro-panel">
+        <div class="nitro-header">
+          <span>NITRO</span>
+          <span id="hud-nitro-pct">100%</span>
+        </div>
+        <div class="nitro-track">
+          <div id="hud-nitro-fill" class="nitro-fill"></div>
+        </div>
+        <div class="nitro-hint">HOLD <kbd>SPACE</kbd> TO BOOST</div>
+      </div>
+
+      <div class="hud-panel hud-speed-panel">
+        <svg viewBox="0 0 120 74" class="speed-gauge" aria-hidden="true">
+          <defs>
+            <linearGradient id="speedGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#00E5FF" />
+              <stop offset="55%" stop-color="#8B5CF6" />
+              <stop offset="100%" stop-color="#FF2E93" />
+            </linearGradient>
+          </defs>
+          <path d="M 12 64 A 48 48 0 0 1 108 64" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="8" stroke-linecap="round" />
+          <path id="hud-speed-arc" d="M 12 64 A 48 48 0 0 1 108 64" fill="none" stroke="url(#speedGrad)" stroke-width="8" stroke-linecap="round" stroke-dasharray="220" stroke-dashoffset="110" />
+        </svg>
+        <div class="speed-readout">
+          <span id="hud-speed" class="speed-num">0</span>
+          <span class="speed-unit">KM/H</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Touch Controls -->
+    <div class="touch-controls" aria-label="Touch Controls">
+      <div class="touch-cluster left">
+        <button id="touch-left" type="button" class="touch-btn steer" aria-label="Steer Left">◀</button>
+        <button id="touch-right" type="button" class="touch-btn steer" aria-label="Steer Right">▶</button>
+      </div>
+      <div class="touch-cluster right">
+        <button id="touch-down" type="button" class="touch-btn pedal brake" aria-label="Brake">BRK</button>
+        <button id="touch-up" type="button" class="touch-btn pedal accel" aria-label="Accelerate">GAS</button>
+        <button id="touch-nitro" type="button" class="touch-btn nitro" aria-label="Nitro Boost">⚡</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PAUSE SCREEN ============ -->
+  <section id="screen-pause" class="screen screen-overlay" aria-label="Paused">
+    <div class="modal-card glass-card narrow">
+      <p class="panel-kicker">SYSTEM HALTED</p>
+      <h2 class="panel-title">PAUSED</h2>
+      <div class="stack-actions">
+        <button id="btn-resume" type="button" class="btn btn-primary btn-full">RESUME</button>
+        <button id="btn-pause-restart" type="button" class="btn btn-glass btn-full">RESTART</button>
+        <button id="btn-pause-settings" type="button" class="btn btn-glass btn-full">SETTINGS</button>
+        <button id="btn-pause-menu" type="button" class="btn btn-glass btn-full">MAIN MENU</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GAME OVER SCREEN ============ -->
+  <section id="screen-gameover" class="screen screen-overlay" aria-label="Game Over">
+    <div class="modal-card glass-card">
+      <div id="go-new-record" class="record-badge">★ NEW RECORD ★</div>
+      <p class="panel-kicker danger">SIGNAL LOST</p>
+      <h2 class="panel-title">RACE OVER</h2>
+
+      <div class="go-stats-grid">
+        <div class="go-stat primary">
+          <span class="go-label">FINAL SCORE</span>
+          <strong id="go-score" class="go-val cyan">0</strong>
+        </div>
+        <div class="go-stat">
+          <span class="go-label">BEST SCORE</span>
+          <strong id="go-best" class="go-val">0</strong>
+        </div>
+        <div class="go-stat">
+          <span class="go-label">DISTANCE</span>
+          <strong id="go-distance" class="go-val">0 m</strong>
+        </div>
+        <div class="go-stat">
+          <span class="go-label">COINS</span>
+          <strong id="go-coins" class="go-val gold">0</strong>
+        </div>
+        <div class="go-stat">
+          <span class="go-label">SECTOR</span>
+          <strong id="go-level" class="go-val purple">SECTOR 01</strong>
+        </div>
+        <div class="go-stat">
+          <span class="go-label">NEAR MISSES</span>
+          <strong id="go-nearmiss" class="go-val pink">0</strong>
+        </div>
+      </div>
+
+      <div class="go-actions">
+        <button id="btn-play-again" type="button" class="btn btn-primary btn-full">PLAY AGAIN</button>
+        <div class="go-secondary-row">
+          <button id="btn-go-garage" type="button" class="btn btn-glass btn-full">GARAGE</button>
+          <button id="btn-go-menu" type="button" class="btn btn-glass btn-full">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW TO PLAY MODAL ============ -->
+  <div id="modal-howto" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="howto-title">
+    <div class="modal-card glass-card wide">
+      <div class="modal-head">
+        <div>
+          <p class="panel-kicker">PILOT BRIEFING</p>
+          <h2 id="howto-title" class="panel-title">HOW TO PLAY</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close">✕</button>
+      </div>
+
+      <div class="howto-grid">
+        <div class="howto-block">
+          <h3>DESKTOP CONTROLS</h3>
+          <ul class="key-list">
+            <li><span><kbd>←</kbd> <kbd>→</kbd> or <kbd>A</kbd> <kbd>D</kbd></span><span>Steer Left / Right</span></li>
+            <li><span><kbd>↑</kbd> or <kbd>W</kbd></span><span>Accelerate</span></li>
+            <li><span><kbd>↓</kbd> or <kbd>S</kbd></span><span>Brake</span></li>
+            <li><span><kbd>SPACE</kbd></span><span>Nitro Boost</span></li>
+            <li><span><kbd>P</kbd> / <kbd>ESC</kbd></span><span>Pause Game</span></li>
+          </ul>
+        </div>
+
+        <div class="howto-block">
+          <h3>POWER-UPS &amp; REWARDS</h3>
+          <ul class="power-list">
+            <li><span class="badge-dot gold">◆</span><div><strong>Energy Coin</strong><small>+Score &amp; small nitro recharge. Stack combos!</small></div></li>
+            <li><span class="badge-dot cyan">⚡</span><div><strong>Nitro Cell</strong><small>Refills +45% nitro for blazing speed.</small></div></li>
+            <li><span class="badge-dot blue">⛨</span><div><strong>Energy Shield</strong><small>Absorbs 1 collision with shockwave protection.</small></div></li>
+            <li><span class="badge-dot pink">◎</span><div><strong>Coin Magnet</strong><small>Pulls nearby coins straight to your car.</small></div></li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="howto-tip">TIP: Slice close past oncoming cars for <strong>NEAR MISS</strong> combo multipliers and instant nitro refills.</p>
+      <button type="button" class="btn btn-primary btn-full" data-close-modal>GOT IT</button>
+    </div>
+  </div>
+
+  <!-- ============ SETTINGS MODAL ============ -->
+  <div id="modal-settings" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-card glass-card narrow">
+      <div class="modal-head">
+        <div>
+          <p class="panel-kicker">SYSTEM CONFIG</p>
+          <h2 id="settings-title" class="panel-title">SETTINGS</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close">✕</button>
+      </div>
+
+      <div class="settings-list">
+        <div class="setting-row">
+          <div class="setting-label"><span>Master Volume</span><strong id="val-master">75%</strong></div>
+          <input id="set-master" type="range" min="0" max="1" step="0.05" value="0.75" />
+        </div>
+        <div class="setting-row">
+          <div class="setting-label"><span>SFX Volume</span><strong id="val-sfx">85%</strong></div>
+          <input id="set-sfx" type="range" min="0" max="1" step="0.05" value="0.85" />
+        </div>
+        <div class="setting-row">
+          <div class="setting-label"><span>Ambient Music</span><strong id="val-music">55%</strong></div>
+          <input id="set-music" type="range" min="0" max="1" step="0.05" value="0.55" />
+        </div>
+
+        <div class="setting-toggle">
+          <span>Mute All Audio</span>
+          <label class="switch">
+            <input id="set-mute" type="checkbox" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-toggle">
+          <span>Camera Shake</span>
+          <label class="switch">
+            <input id="set-shake" type="checkbox" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-label"><span>Graphics Quality</span></div>
+          <div class="quality-group">
+            <button type="button" class="quality-btn" data-quality="low">Low</button>
+            <button type="button" class="quality-btn" data-quality="medium">Medium</button>
+            <button type="button" class="quality-btn" data-quality="high">High</button>
+          </div>
+        </div>
+
+        <button id="btn-reset-score" type="button" class="btn btn-glass btn-full btn-sm">Reset Best Score</button>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-full" data-close-modal>DONE</button>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
